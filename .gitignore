@@ -1,0 +1,23 @@
+# Dependencias
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# Entorno (nunca subir claves reales)
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.swp
