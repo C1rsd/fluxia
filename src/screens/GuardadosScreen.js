@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { COLORS } from '../../App';
+import { COLORS } from '../theme/colors';
 
 // Lista de contenido guardado. Se conecta a la watchlist
 // sincronizada (Firebase + SQLite) en la Parte 5.

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, FlatList } from 'react-native';
-import { COLORS } from '../../App';
+import { COLORS } from '../theme/colors';
 
 // Datos de ejemplo para validar el diseno de la Parte 1.
 // En la Parte 3 se conectan NewsAPI, anuncios de afiliados

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { COLORS } from '../../App';
+import { COLORS } from '../theme/colors';
 
 // Pantalla de inicio. En la Parte 1 solo muestra la base.
 // El carrusel de tendencias y catalogos se conectan en la Parte 4.

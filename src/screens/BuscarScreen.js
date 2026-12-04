@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { COLORS } from '../../App';
+import { COLORS } from '../theme/colors';
 
 // Busqueda global (contenido, noticias y publicaciones).
 // La logica con debounce y filtros se implementa en la Parte 3.
