@@ -6,22 +6,31 @@ noticias y comunidad, reproductor avanzado y sincronizacion entre dispositivos.
 ## Estado del desarrollo
 
 Desarrollo por partes. Cada parte se sube al repositorio como un commit separado.
-Plan ampliado a 12 partes para avanzar con commits mas pequenos y faciles de revisar.
+Plan de 20 partes. Las partes grandes (addons, reproductor, sincronizacion) pueden
+dividirse en subpartes (4A, 4B...) cuando un solo commit quede demasiado grande.
 
 | Parte | Contenido | Estado |
 |------:|-----------|--------|
 | 1 | Estructura base + navegacion (5 pestañas) | Completada |
 | 2 | Intro animada (Lottie) + perfiles (foto y wallpaper) | Completada |
 | 3 | Pulido visual (UX/UI) de las pantallas | Completada |
-| 4 | Contenido base: addons, deduplicacion, catalogo en Home | Pendiente |
-| 5 | Reproductor: reproduccion, controles, fallback de streams | Pendiente |
-| 6 | Reproductor avanzado: audio y subtitulos sin cortes | Pendiente |
-| 7 | Noticias: NewsAPI + respaldo, categorias | Pendiente |
-| 8 | Comunidad: publicaciones de usuarios | Pendiente |
-| 9 | Anuncios: AdManager, afiliados, AdMob | Pendiente |
-| 10 | Sincronizacion Firebase + SQLite | Pendiente |
-| 11 | Ajustes, tema claro/oscuro, reporte de errores | Pendiente |
-| 12 | Acerca de, wallpapers online, Chromecast, APK de produccion | Pendiente |
+| 4 | Addons: estructura, manifiesto, instalacion | Pendiente |
+| 5 | Addons: deduplicacion por pesos de proveedor | Pendiente |
+| 6 | Addons: verificacion de caidos + filtrado de adultos | Pendiente |
+| 7 | Catalogo en Home: carruseles y filas por categoria | Pendiente |
+| 8 | Pantalla de detalle (pelicula/serie) | Pendiente |
+| 9 | Reproductor: reproduccion y controles basicos | Pendiente |
+| 10 | Reproductor: audio y subtitulos sin cortes | Pendiente |
+| 11 | Reproductor: fallback con reintentos progresivos | Pendiente |
+| 12 | Guardados funcional (watchlist local) | Pendiente |
+| 13 | Busqueda global (contenido + addons) | Pendiente |
+| 14 | Noticias: NewsAPI + respaldo, categorias | Pendiente |
+| 15 | Comunidad: publicaciones de usuarios | Pendiente |
+| 16 | Anuncios: AdManager, afiliados, AdMob | Pendiente |
+| 17 | Sincronizacion: Firebase + SQLite (SyncManager) | Pendiente |
+| 18 | Sincronizacion: conflictos + base TV/PC (Electron) | Pendiente |
+| 19 | Ajustes, tema claro/oscuro, reporte de errores | Pendiente |
+| 20 | Acerca de, wallpapers online, Chromecast, APK de produccion | Pendiente |
 
 ## Estructura del proyecto
 
@@ -78,7 +87,7 @@ fluxia/
 
 - Android movil
 - Android TV
-- PC (Electron, a partir de una parte posterior)
+- PC (Electron, a partir de las partes 17 y 18)
 
 ## Autor
 
