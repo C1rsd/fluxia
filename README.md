@@ -14,7 +14,7 @@ dividirse en subpartes (4A, 4B...) cuando un solo commit quede demasiado grande.
 | 1 | Estructura base + navegacion (5 pestañas) | Completada |
 | 2 | Intro animada (Lottie) + perfiles (foto y wallpaper) | Completada |
 | 3 | Pulido visual (UX/UI) de las pantallas | Completada |
-| 4 | Addons: estructura, manifiesto, instalacion | Pendiente |
+| 4 | Addons: estructura, manifiesto, instalacion | Completada |
 | 5 | Addons: deduplicacion por pesos de proveedor | Pendiente |
 | 6 | Addons: verificacion de caidos + filtrado de adultos | Pendiente |
 | 7 | Catalogo en Home: carruseles y filas por categoria | Pendiente |
@@ -36,14 +36,15 @@ dividirse en subpartes (4A, 4B...) cuando un solo commit quede demasiado grande.
 
 ```
 fluxia/
-├── App.js                    # Punto de entrada (gate de intro + ProfileProvider)
+├── App.js                    # Punto de entrada (gate de intro + providers)
 ├── assets/
 │   └── lottie/               # Animaciones de la intro
 ├── src/
+│   ├── addons/               # Sistema de addons (manifiesto, AddonManager, demo)
 │   ├── navigation/           # Navegacion (tabs + stack)
 │   ├── screens/              # Pantallas de la app
 │   ├── components/           # Componentes reutilizables (SectionHeader, EmptyState)
-│   ├── context/              # ProfileContext (nombre, foto, wallpaper)
+│   ├── context/              # ProfileContext y AddonContext
 │   └── theme/                # Paleta de colores + escala de espaciados
 ├── .env.example              # Plantilla de variables de entorno
 └── README.md
@@ -79,6 +80,9 @@ fluxia/
 - 5 pestañas navegables con tema oscuro y safe area correcta.
 - Intro animada con Lottie, solo la primera vez (boton Saltar).
 - Perfil editable: foto, nombre, wallpaper (5 fondos incluidos o imagen propia).
+- Sistema de addons (Parte 4): manifiesto validado, instalacion desde demo
+  o desde URL, activar/desactivar y desinstalar. Acceso desde el icono de
+  piezas en Home.
 - Feed de noticias de maqueta con el diseno final previsto (categorias y
   anuncios con badge ANUNCIO).
 - Busqueda de maqueta funcional sobre lista de prueba.

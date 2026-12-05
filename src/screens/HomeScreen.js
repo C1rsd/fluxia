@@ -8,7 +8,7 @@ import SectionHeader from '../components/SectionHeader';
 import { useProfile } from '../context/ProfileContext';
 
 // Datos de maqueta para validar la interfaz. Los catalogos reales se
-// conectan con los addons y la deduplicacion (Partes 4 y 5).
+// conectan con los addons y la deduplicacion (Partes 5, 6 y 7).
 const TRENDING_SOON = [
   { id: 't1', icon: 'flame-outline', label: 'Lo mas visto de la semana' },
   { id: 't2', icon: 'star-outline', label: 'Estrenos destacados' },
@@ -17,7 +17,7 @@ const TRENDING_SOON = [
 
 const GENRES = ['Accion', 'Comedia', 'Anime', 'Terror', 'Documentales', 'Ciencia ficcion', 'Drama'];
 
-export default function HomeScreen() {
+export default function HomeScreen({ navigation }) {
   const insets = useSafeAreaInsets();
   const { profile } = useProfile();
   const greeting = profile.name ? `Hola, ${profile.name}` : 'Hola';
@@ -25,12 +25,22 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={{ paddingTop: insets.top + SPACING.l, paddingBottom: SPACING.xxl }}>
-        {/* Encabezado con saludo personalizado */}
+        {/* Encabezado con saludo personalizado y acceso a addons */}
         <View style={styles.header}>
-          <Text style={styles.brand}>
-            Fluxia<Text style={styles.brandPlus}>+</Text>
-          </Text>
-          <Text style={styles.greeting}>{greeting}, que quieres ver hoy?</Text>
+          <View style={styles.headerText}>
+            <Text style={styles.brand}>
+              Fluxia<Text style={styles.brandPlus}>+</Text>
+            </Text>
+            <Text style={styles.greeting}>{greeting}, que quieres ver hoy?</Text>
+          </View>
+          <TouchableOpacity
+            style={styles.addonsButton}
+            onPress={() => navigation.navigate('Addons')}
+            activeOpacity={0.7}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          >
+            <Ionicons name="puzzle-outline" size={22} color={COLORS.text} />
+          </TouchableOpacity>
         </View>
 
         {/* Accesos rapidos por genero */}
@@ -70,7 +80,7 @@ export default function HomeScreen() {
           <Ionicons name="play-circle-outline" size={30} color={COLORS.textMuted} />
           <Text style={styles.resumeText}>
             Aqui apareceran las peliculas y series que dejaste a medias,
-            sincronizadas entre tus dispositivos (Parte 5).
+            sincronizadas entre tus dispositivos (Parte 17).
           </Text>
         </View>
       </ScrollView>
@@ -84,8 +94,14 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
   },
   header: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
     paddingHorizontal: SPACING.xl,
     marginBottom: SPACING.l,
+  },
+  headerText: {
+    flex: 1,
   },
   brand: {
     color: COLORS.text,
@@ -100,6 +116,17 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
     fontSize: 14,
     marginTop: SPACING.xs + 2,
+  },
+  addonsButton: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.surfaceAlt,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 4,
   },
   genreRow: {
     paddingHorizontal: SPACING.xl,

@@ -10,6 +10,7 @@ import GuardadosScreen from '../screens/GuardadosScreen';
 import BuscarScreen from '../screens/BuscarScreen';
 import PerfilScreen from '../screens/PerfilScreen';
 import IntroScreen from '../screens/IntroScreen';
+import AddonsScreen from '../screens/AddonsScreen';
 import { COLORS } from '../theme/colors';
 
 const Tab = createBottomTabNavigator();
@@ -61,12 +62,14 @@ function MainTabs() {
 
 // Stack raiz. La intro solo se muestra la primera vez que se abre la app
 // (App.js decide la pantalla inicial leyendo hasSeenIntro en AsyncStorage).
-// Aqui se agregaran despues: Player (Parte 4), Publicar y detalles (Parte 3).
+// Pantallas fuera de las tabs: gestion de addons (Parte 4), Player (Parte 9),
+// detalle (Parte 8), Publicar (Parte 15).
 export default function AppNavigator({ initialRouteName = 'MainTabs' }) {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName={initialRouteName}>
       <Stack.Screen name="Intro" component={IntroScreen} />
       <Stack.Screen name="MainTabs" component={MainTabs} />
+      <Stack.Screen name="Addons" component={AddonsScreen} />
     </Stack.Navigator>
   );
 }

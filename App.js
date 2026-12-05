@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import AppNavigator from './src/navigation/AppNavigator';
 import { ProfileProvider } from './src/context/ProfileContext';
+import { AddonProvider } from './src/context/AddonContext';
 
 // Reexportado por compatibilidad. Las pantallas ya importan de src/theme/colors.
 export { COLORS } from './src/theme/colors';
@@ -38,10 +39,12 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <ProfileProvider>
-        <NavigationContainer>
-          <StatusBar style="light" />
-          <AppNavigator initialRouteName={startWithIntro ? 'Intro' : 'MainTabs'} />
-        </NavigationContainer>
+        <AddonProvider>
+          <NavigationContainer>
+            <StatusBar style="light" />
+            <AppNavigator initialRouteName={startWithIntro ? 'Intro' : 'MainTabs'} />
+          </NavigationContainer>
+        </AddonProvider>
       </ProfileProvider>
     </SafeAreaProvider>
   );
