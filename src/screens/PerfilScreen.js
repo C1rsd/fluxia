@@ -11,9 +11,11 @@ import {
   Dimensions,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../theme/colors';
+import { SPACING, RADIUS } from '../theme/spacing';
 import { useProfile, WALLPAPER_PRESETS } from '../context/ProfileContext';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
@@ -22,6 +24,7 @@ const SCREEN_WIDTH = Dimensions.get('window').width;
 // dispositivo (ProfileContext). La sincronizacion entre dispositivos llega
 // en la Parte 5 (Firebase + SQLite) y Wallhaven online en una parte posterior.
 export default function PerfilScreen() {
+  const insets = useSafeAreaInsets();
   const { profile, saveProfile } = useProfile();
   const [nameDraft, setNameDraft] = useState(profile.name);
 
@@ -80,7 +83,10 @@ export default function PerfilScreen() {
   const isImageWallpaper = profile.wallpaper && profile.wallpaper.type === 'image';
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={{ paddingBottom: insets.bottom + SPACING.xl }}
+    >
       {/* Cabecera con el wallpaper actual */}
       {isImageWallpaper ? (
         <Image source={{ uri: profile.wallpaper.uri }} style={styles.header} resizeMode="cover" />
@@ -119,6 +125,24 @@ export default function PerfilScreen() {
         maxLength={30}
         returnKeyType="done"
       />
+
+      {/* Estadisticas (maqueta; se conectan en Partes 3 y 5) */}
+      <View style={styles.statsRow}>
+        <View style={styles.stat}>
+          <Text style={styles.statValue}>0</Text>
+          <Text style={styles.statLabel}>Guardados</Text>
+        </View>
+        <View style={styles.statDivider} />
+        <View style={styles.stat}>
+          <Text style={styles.statValue}>0</Text>
+          <Text style={styles.statLabel}>Vistos</Text>
+        </View>
+        <View style={styles.statDivider} />
+        <View style={styles.stat}>
+          <Text style={styles.statValue}>0</Text>
+          <Text style={styles.statLabel}>Publicaciones</Text>
+        </View>
+      </View>
 
       {/* Wallpaper */}
       <Text style={styles.sectionTitle}>Wallpaper</Text>
@@ -165,9 +189,6 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.background,
   },
-  content: {
-    paddingBottom: 30,
-  },
   header: {
     width: SCREEN_WIDTH,
     height: 190,
@@ -209,7 +230,7 @@ const styles = StyleSheet.create({
     color: COLORS.textMuted,
     fontSize: 12,
     textAlign: 'center',
-    marginTop: 8,
+    marginTop: SPACING.s + 2,
   },
   nameInput: {
     color: COLORS.text,
@@ -217,34 +238,67 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'center',
     backgroundColor: COLORS.surface,
-    borderRadius: 10,
-    marginHorizontal: 20,
-    marginTop: 18,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
+    borderRadius: RADIUS.m,
+    borderWidth: 1,
+    borderColor: COLORS.surfaceAlt,
+    marginHorizontal: SPACING.xl,
+    marginTop: SPACING.l,
+    paddingVertical: SPACING.m,
+    paddingHorizontal: SPACING.l,
+  },
+  statsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: COLORS.surface,
+    borderRadius: RADIUS.m,
+    borderWidth: 1,
+    borderColor: COLORS.surfaceAlt,
+    marginHorizontal: SPACING.xl,
+    marginTop: SPACING.m,
+    paddingVertical: SPACING.l,
+  },
+  stat: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  statValue: {
+    color: COLORS.text,
+    fontSize: 18,
+    fontWeight: '800',
+  },
+  statLabel: {
+    color: COLORS.textMuted,
+    fontSize: 11,
+    marginTop: 2,
+  },
+  statDivider: {
+    width: StyleSheet.hairlineWidth,
+    height: 26,
+    backgroundColor: COLORS.surfaceAlt,
   },
   sectionTitle: {
     color: COLORS.text,
     fontSize: 18,
     fontWeight: 'bold',
-    marginTop: 28,
-    marginHorizontal: 20,
+    marginTop: SPACING.xxl,
+    marginHorizontal: SPACING.xl,
   },
   sectionHint: {
     color: COLORS.textMuted,
     fontSize: 12,
-    marginTop: 4,
-    marginHorizontal: 20,
-    marginBottom: 12,
+    lineHeight: 18,
+    marginTop: SPACING.xs,
+    marginHorizontal: SPACING.xl,
+    marginBottom: SPACING.m,
   },
   wallpaperRow: {
-    paddingHorizontal: 20,
+    paddingHorizontal: SPACING.xl,
   },
   wallpaperItem: {
-    marginRight: 14,
+    marginRight: SPACING.l - 2,
     borderWidth: 2,
     borderColor: 'transparent',
-    borderRadius: 12,
+    borderRadius: RADIUS.m,
     padding: 3,
   },
   wallpaperSelected: {

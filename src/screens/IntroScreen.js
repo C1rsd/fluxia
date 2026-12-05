@@ -1,8 +1,9 @@
-import React, { useCallback, useRef } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { useCallback, useEffect, useRef } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, Animated } from 'react-native';
 import LottieView from 'lottie-react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { COLORS } from '../theme/colors';
+import { SPACING, RADIUS } from '../theme/spacing';
 
 const INTRO_SEEN_KEY = 'hasSeenIntro';
 
@@ -10,6 +11,17 @@ const INTRO_SEEN_KEY = 'hasSeenIntro';
 // Se avanza automaticamente al terminar la animacion o con el boton Saltar.
 export default function IntroScreen({ navigation }) {
   const finishedRef = useRef(false);
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    // Fade-in suave del texto cuando aparece la pantalla.
+    Animated.timing(fadeAnim, {
+      toValue: 1,
+      duration: 800,
+      delay: 300,
+      useNativeDriver: true,
+    }).start();
+  }, [fadeAnim]);
 
   const finish = useCallback(async () => {
     // Evita doble navegacion si la animacion termina justo al pulsar Saltar.
@@ -33,8 +45,12 @@ export default function IntroScreen({ navigation }) {
         onAnimationFinish={finish}
         style={styles.lottie}
       />
-      <Text style={styles.title}>Fluxia+</Text>
-      <Text style={styles.subtitle}>Tu streaming, tus reglas</Text>
+      <Animated.View style={{ opacity: fadeAnim, alignItems: 'center' }}>
+        <Text style={styles.title}>
+          Fluxia<Text style={styles.titlePlus}>+</Text>
+        </Text>
+        <Text style={styles.subtitle}>Tu streaming, tus reglas</Text>
+      </Animated.View>
 
       <TouchableOpacity style={styles.skipButton} onPress={finish} activeOpacity={0.7}>
         <Text style={styles.skipText}>Saltar</Text>
@@ -58,7 +74,11 @@ const styles = StyleSheet.create({
     color: COLORS.text,
     fontSize: 34,
     fontWeight: '900',
-    marginTop: 10,
+    marginTop: SPACING.s + 2,
+    letterSpacing: 0.5,
+  },
+  titlePlus: {
+    color: COLORS.primary,
   },
   subtitle: {
     color: COLORS.textMuted,
@@ -69,10 +89,12 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 50,
     right: 25,
-    paddingVertical: 8,
+    paddingVertical: SPACING.s + 2,
     paddingHorizontal: 18,
-    borderRadius: 20,
+    borderRadius: RADIUS.pill,
     backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.surfaceAlt,
   },
   skipText: {
     color: COLORS.textSecondary,
